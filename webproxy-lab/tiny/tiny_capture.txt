@@ -1,0 +1,33 @@
+Request line: GET /home.html HTTP/1.1
+Host: localhost:8000
+Connection: keep-alive
+sec-ch-ua: "Not;A=Brand";v="99", "Google Chrome";v="139", "Chromium";v="139"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Windows"
+Upgrade-Insecure-Requests: 1
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+Sec-Fetch-Site: none
+Sec-Fetch-Mode: navigate
+Sec-Fetch-User: ?1
+Sec-Fetch-Dest: document
+Accept-Encoding: gzip, deflate, br, zstd
+Accept-Language: ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7
+
+[요청 라인]
+- 형식: METHOD 공백 URI 공백 HTTP-버전
+- 예시: GET /home.html HTTP/1.1  → 브라우저 요청 버전 = HTTP/1.1
+
+[핵심 헤더(고전/RFC2616 계열)]
+- Host: 가상호스팅 구분(어느 사이트/포트로 요청했는지). HTTP/1.1에서 필수.
+- User-Agent: 어떤 브라우저인지 알리는 정보(호환성·통계).
+- Accept: 받아들일 수 있는 콘텐츠 타입과 우선순위(콘텐츠 협상).
+- Accept-Language: 선호 언어(ko-KR 등).
+- Accept-Encoding: 허용 압축/인코딩(br, gzip, zstd 등). 선택되면 응답의 Content-Encoding으로 통지.
+- Connection: 연결 제어(keep-alive/close). 홉-바이-홉 헤더(프록시가 다음 홉에 넘기면 안 됨).
+
+[최신 브라우저 전용(2616에는 없음)]
+- Upgrade-Insecure-Requests: 가능하면 더 안전한(HTTPS) 버전 선호 신호.
+- sec-ch-ua / sec-ch-ua-mobile / sec-ch-ua-platform: User-Agent Client Hints. 브랜드/모바일 여부/플랫폼 힌트.
+- Sec-Fetch-Site / Sec-Fetch-Mode / Sec-Fetch-Dest / Sec-Fetch-User: 요청의 맥락/출처 관계/목적지/사용자 상호작용 표시(보안 정책에 도움).
+- Sec-Purpose: prefetch  (또는 Purpose: prefetch): 미리읽기(prefetch) 요청임을 표시 → 같은 URL이 여러 번 찍힐 수 있음.

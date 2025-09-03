@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug Tiny Web Server",
+   devl         "name": "Debug Tiny Web Server",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/webproxy-lab/tiny/tiny",
